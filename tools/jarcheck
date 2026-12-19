@@ -1,0 +1,50 @@
+#!/bin/bash
+
+###############################################################################
+#
+#   An utility script to checking which Java version compiled each submodule
+#   of this project.
+#
+###############################################################################
+
+echo "===================================================="
+echo "Verifying Java version for classes within JAR files."
+echo ""
+echo "  jsenml-json-jackson must be 61 (Java 17)"
+echo "  jsenml-cbor-jackson must be 61 (Java 17)"
+echo "  module-info must be 61 (Java 17)"
+echo ""
+echo "Note that JAR files must exist (./gradlew build)."
+echo ""
+
+echo "===== jsenml-json-jackson ===="
+javap \
+    -verbose \
+    -classpath jsenml-json-jackson/build/libs/jsenml-json-jackson-*-SNAPSHOT.jar \
+    io.github.jsenml.json.jackson.JacksonSenmlJsonCodec \
+    | grep "major version"
+
+echo "===== jsenml-json-jackson module-info ===="
+tmp="$(mktemp -d)"
+unzip -q -o jsenml-json-jackson/build/libs/jsenml-json-jackson-*-SNAPSHOT.jar 'module-info.class' -d "$tmp"
+javap \
+    -verbose \
+    "$tmp/module-info.class" \
+    | grep "major version"
+rm -rf "$tmp"
+
+echo "===== jsenml-cbor-jackson ===="
+javap \
+    -verbose \
+    -classpath jsenml-cbor-jackson/build/libs/jsenml-cbor-jackson-*-SNAPSHOT.jar \
+    io.github.jsenml.cbor.jackson.JacksonSenmlCborCodec \
+    | grep "major version"
+
+echo "===== jsenml-cbor-jackson module-info ===="
+tmp="$(mktemp -d)"
+unzip -q -o jsenml-cbor-jackson/build/libs/jsenml-cbor-jackson-*-SNAPSHOT.jar 'module-info.class' -d "$tmp"
+javap \
+    -verbose \
+    "$tmp/module-info.class" \
+    | grep "major version"
+rm -rf "$tmp"
