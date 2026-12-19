@@ -19,6 +19,8 @@ package io.github.jsenml.json.jackson;
 import io.github.jsenml.SenmlCodecException;
 import io.github.jsenml.SenmlPack;
 import io.github.jsenml.json.SenmlJsonCodec;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.Reader;
 import java.io.Writer;
 import org.jspecify.annotations.Nullable;
@@ -111,6 +113,23 @@ public final class JacksonSenmlJsonCodec implements SenmlJsonCodec {
   }
 
   /**
+   * Encodes a pack to UTF-8 encoded SenML JSON using Jackson, writing bytes directly to given
+   * stream.
+   *
+   * @param pack pack to encode
+   * @param target target stream
+   * @throws SenmlCodecException if encoding or writing fails
+   */
+  @Override
+  public void encode(SenmlPack pack, OutputStream target) {
+    try {
+      writer.writeValue(target, pack);
+    } catch (JacksonException e) {
+      throw new SenmlCodecException("Failed to encode SenML pack", e);
+    }
+  }
+
+  /**
    * Decodes a pack from SenML JSON using Jackson.
    *
    * @param json SenML JSON
@@ -156,6 +175,24 @@ public final class JacksonSenmlJsonCodec implements SenmlJsonCodec {
   public SenmlPack decode(byte[] json) {
     try {
       SenmlPack pack = reader.readValue(json);
+      return requireNonNull(pack);
+    } catch (JacksonException | IllegalArgumentException e) {
+      throw new SenmlCodecException("Failed to decode SenML pack: " + e.getMessage(), e);
+    }
+  }
+
+  /**
+   * Decodes a pack from UTF-8 encoded SenML JSON read from given stream using Jackson, parsing
+   * bytes directly.
+   *
+   * @param source source stream
+   * @return decoded pack
+   * @throws SenmlCodecException if input is not a valid SenML JSON pack or reading fails
+   */
+  @Override
+  public SenmlPack decode(InputStream source) {
+    try {
+      SenmlPack pack = reader.readValue(source);
       return requireNonNull(pack);
     } catch (JacksonException | IllegalArgumentException e) {
       throw new SenmlCodecException("Failed to decode SenML pack: " + e.getMessage(), e);
