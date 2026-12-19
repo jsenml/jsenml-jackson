@@ -18,3 +18,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "jsenml-jackson"
+
+include(":jsenml-json-jackson")
+include(":jsenml-cbor-jackson")
