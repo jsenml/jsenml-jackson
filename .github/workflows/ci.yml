@@ -8,6 +8,7 @@ on:
       - "release/**"
     paths:
       - ".github/workflows/ci.yml"
+      - "CHANGELOG.md"
       - "build-logic/**"
       - "gradle/**"
       - "**/src/**"
