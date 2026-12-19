@@ -11,6 +11,9 @@ the highest priority, so they are the default when several backends are present.
 mapper, e.g. `new JacksonSenmlJsonCodec(myJsonMapper)`, which is not modified. See
 [Codecs and Backends](https://github.com/jsenml/jsenml-facade/wiki/Codecs-and-Backends).
 
+Full documentation - codecs, modules and development - lives in [`docs/`](docs) and is published to the
+[wiki](https://github.com/jsenml/jsenml-jackson/wiki).
+
 ## Your own mappers
 
 ```java
