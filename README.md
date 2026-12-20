@@ -61,7 +61,7 @@ Gradle:
 
 ```kotlin
 dependencies {
-    implementation("io.github.jsenml:jsenml-json-jackson:<version>")
+    implementation("io.github.jsenml:jsenml-json-jackson:0.1.0")
 }
 ```
 
@@ -71,7 +71,7 @@ Maven:
 <dependency>
   <groupId>io.github.jsenml</groupId>
   <artifactId>jsenml-json-jackson</artifactId>
-  <version>${jsenml-jackson.version}</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
