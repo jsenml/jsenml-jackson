@@ -14,6 +14,24 @@ mapper, e.g. `new JacksonSenmlJsonCodec(myJsonMapper)`, which is not modified. S
 Full documentation - codecs, modules and development - lives in [`docs/`](docs) and is published to the
 [wiki](https://github.com/jsenml/jsenml-jackson/wiki).
 
+## Encode and decode
+
+The backend is found by the entry points of `jsenml-facade`. When no other backend is present, `jsonCodec()` and
+`cborCodec()` return its codecs:
+
+```java
+String json = SenmlJson.toJson(pack);
+SenmlPack fromJson = SenmlJson.fromJson(json);
+
+byte[] cbor = SenmlCbor.toCbor(pack);
+SenmlPack fromCbor = SenmlCbor.fromCbor(cbor);
+
+SenmlJsonCodec codec = SenmlJson.jsonCodec();
+
+// or select it by name
+SenmlJsonCodec named = SenmlJson.jsonCodec("jackson");
+```
+
 ## Your own mappers
 
 ```java
@@ -25,8 +43,8 @@ JsonMapper jsonMapper = JsonMapper.builder().addModule(new SenmlJsonJacksonModul
 CBORMapper cborMapper = CBORMapper.builder().addModule(new SenmlCborJacksonModule()).build();
 ```
 
-Only `SenmlJsonJacksonModule` is discovered by `findAndAddModules()`: each representation needs its own module on its own
-mapper, and a JSON module registered on a CBOR mapper would write the wrong representation.
+Only `SenmlJsonJacksonModule` is discovered by `findAndAddModules()`: each representation needs its own module on its
+own mapper, and a JSON module registered on a CBOR mapper would write the wrong representation.
 
 ## `jsenml-json-jackson`
 
